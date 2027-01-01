@@ -1,0 +1,16 @@
+{
+  "name": "windshear",
+  "version": "1.0.0",
+  "private": true,
+  "description": "First-person open-world sky combat game built with three.js",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --serve"
+  },
+  "devDependencies": {
+    "@fontsource/barlow-condensed": "^6.0.2",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}

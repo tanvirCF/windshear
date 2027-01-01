@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windshear</title>
+<link rel="stylesheet" href="dist/style.css">
+</head>
+<body data-screen="load">
+<canvas id="gl"></canvas>
+<canvas id="hud"></canvas>
+
+<section id="load"><h1>Windshear</h1><div class="track"><i></i></div><p>Raising the islands</p></section>
+
+<section id="title">
+  <div class="lead">
+    <h1>Windshear</h1>
+    <p>Fly the last free ship over an endless sky of floating islands, and take it back from the carrier that claimed it.</p>
+    <nav>
+      <button class="main" data-do="continue">Continue</button>
+      <button data-do="new">New flight</button>
+      <button data-do="settings">Settings</button>
+    </nav>
+    <p class="ask" hidden>This replaces your saved flight. <button data-do="new-yes">Start over</button> <button data-do="new-no">Keep it</button></p>
+  </div>
+  <dl class="keysheet">
+    <dt>W</dt><dd>hold on the runway to take off, then pull up</dd>
+    <dt>Mouse</dt><dd>steer and aim</dd>
+    <dt>W S</dt><dd>speed up, slow down</dd>
+    <dt>A D</dt><dd>slide left, right</dd>
+    <dt>Left mouse</dt><dd>cannons</dd>
+    <dt>Missiles</dt><dd>lock and launch on their own near your aim</dd>
+    <dt>T</dt><dd>automatic missiles on or off</dd>
+    <dt>Right mouse</dt><dd>hold to lock by hand, release to launch</dd>
+    <dt>Shift</dt><dd>boost</dd>
+    <dt>Space</dt><dd>brake, turns tighter</dd>
+    <dt>Q E</dt><dd>barrel roll, shakes missiles</dd>
+    <dt>R</dt><dd>pulse, when charged</dd>
+    <dt>F M</dt><dd>dock, chart</dd>
+    <dt>V</dt><dd>cockpit or outside view</dd>
+  </dl>
+</section>
+
+<section id="pause" class="panel"><div>
+  <h2>Paused</h2>
+  <nav>
+    <button class="main" data-do="resume">Resume</button>
+    <button data-do="settings">Settings</button>
+    <button data-do="quit">Save and quit to title</button>
+  </nav>
+</div></section>
+
+<section id="settings" class="panel"><div>
+  <h2>Settings</h2>
+  <form>
+    <label for="sens">Mouse speed <output></output><input id="sens" type="range" min="0.3" max="2.5" step="0.05"></label>
+    <label for="fov">Field of view <output></output><input id="fov" type="range" min="65" max="100" step="1"></label>
+    <label for="sfx">Effects volume <output></output><input id="sfx" type="range" min="0" max="1" step="0.05"></label>
+    <label for="music">Music volume <output></output><input id="music" type="range" min="0" max="1" step="0.05"></label>
+    <label for="view">View <select id="view"><option value="cockpit">Cockpit</option><option value="chase">Outside the ship</option></select></label>
+    <label for="quality">Graphics <select id="quality"><option value="auto">Automatic</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
+    <label class="tick" for="autoMis"><input id="autoMis" type="checkbox"> Missiles lock and launch by themselves</label>
+    <label class="tick" for="invert"><input id="invert" type="checkbox"> Invert up and down</label>
+    <label class="tick" for="roll"><input id="roll" type="checkbox"> Roll the view in turns and barrel rolls</label>
+    <label class="tick" for="shake"><input id="shake" type="checkbox"> Camera shake</label>
+    <label class="tick" for="mblur"><input id="mblur" type="checkbox"> Motion blur</label>
+  </form>
+  <nav><button class="main" data-do="settings-done">Done</button></nav>
+</div></section>
+
+<section id="dock" class="panel side"><div>
+  <h2></h2>
+  <p class="say">Repaired and rearmed. Your flight is saved.</p>
+  <p class="purse"><b></b> salvage to spend</p>
+  <ul class="shop"></ul>
+  <nav><button class="main" data-do="undock">Launch</button></nav>
+</div></section>
+
+<section id="map" class="panel"><div>
+  <header><h2>Chart</h2><p class="info"></p><button class="go" hidden>Travel here</button><button class="main" data-do="map-close">Close</button></header>
+  <canvas></canvas>
+</div></section>
+
+<section id="click" class="panel"><div><h2>Click to take the controls</h2></div></section>
+
+<section id="dead" class="panel"><div>
+  <h2>Ship lost</h2><p></p>
+  <nav><button class="main" data-do="respawn">Fly again</button></nav>
+</div></section>
+
+<section id="win" class="panel side"><div>
+  <h2>The sky is open</h2>
+  <p>Carrier Vesper is gone and Haven's lights are back on. There are more spires past the edge of your chart, and every third one brings another carrier.</p>
+  <ul class="tally"></ul>
+  <nav><button class="main" data-do="win-close">Keep flying</button></nav>
+</div></section>
+
+<section id="fail" class="panel"><div><h2>Windshear needs WebGL 2</h2><p>Turn on hardware acceleration in your browser settings, or try a current version of Chrome, Edge or Firefox.</p></div></section>
+
+<script src="dist/game.js"></script>
+</body>
+</html>
