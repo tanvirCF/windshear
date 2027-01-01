@@ -7,8 +7,12 @@ export const newSave = () => ({ stage: 0, salvage: 0, up: { guns: 0, missiles: 0
 export const loadSave = () => { const s = read(KEY); return s ? { ...newSave(), ...s, up: { ...newSave().up, ...s.up } } : null; };
 export const storeSave = (s) => write(KEY, s);
 const calm = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-const DEF = { sens: 1, invert: false, sfx: 0.8, music: 0.55, quality: 'auto', view: 'cockpit', autoMis: true, mblur: !calm, roll: !calm, shake: !calm, fov: 78 };
-export const loadSettings = () => ({ ...DEF, ...read(SKEY) });
+const DEF = { ver: 2, sens: 1, invert: false, sfx: 0.8, music: 0.55, quality: 'auto', view: 'chase', autoMis: true, mblur: !calm, roll: !calm, shake: !calm, fov: 78 };
+export const loadSettings = () => {
+  const s = read(SKEY) || {};
+  if (!(s.ver >= 2)) { delete s.view; s.ver = 2; } // flights used to start in the cockpit; older saved settings move to the outside view once
+  return { ...DEF, ...s };
+};
 export const storeSettings = (s) => write(SKEY, s);
 
 export const UPGRADES = {

@@ -6,7 +6,7 @@ A first-person, open-world sky combat game built with three.js.
 
 **Play offline:** open `index.html` in Chrome, Edge or Firefox. No server is needed.
 
-Every flight from Haven starts on the runway: hold **W**, then pull up with the mouse. To land, come in slowly and level, touch down and hold **Space**. Press **V** to switch between the cockpit and the outside view.
+Every flight from Haven starts on the runway: hold **W**, then pull up with the mouse. To land, come in slowly and level, touch down and hold **Space**. Flights start in the outside view; press **V** to switch to the cockpit and back.
 
 Missiles lock and launch on their own at enemies near your aim. Press **T** to turn that off, or hold the right mouse button to lock by hand.
 
